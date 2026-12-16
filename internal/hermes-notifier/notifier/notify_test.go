@@ -376,16 +376,16 @@ func TestGenTemplates(t *testing.T) {
 			&api.App{}, "", "", "", "", "",
 		},
 		{
-			&api.App{SubjectTemplate: `{{if`}, "", "", "", "",
+			api.App_builder{SubjectTemplate: `{{if`}.Build(), "", "", "", "",
 			"unclosed action",
 		},
 		{
-			&api.App{TextBodyTemplate: `{{if`}, "", "", "", "",
+			api.App_builder{TextBodyTemplate: `{{if`}.Build(), "", "", "", "",
 			"unclosed action",
 		},
 		{
-			&api.App{HtmlBodyTemplate: []byte(`{{if`)}, "", "", "", "",
-			"unclosed action",
+			api.App_builder{HtmlBodyTemplate: []byte(`{{if`)}.Build(), "", "",
+			"", "", "unclosed action",
 		},
 	}
 

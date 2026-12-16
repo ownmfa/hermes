@@ -51,7 +51,7 @@ func (not *Notifier) notifyMessages() {
 
 		// Trace IDs have been authenticated and are safe to copy.
 		var traceID uuid.UUID
-		copy(traceID[:], nIn.GetTraceId())
+		_ = copy(traceID[:], nIn.GetTraceId())
 
 		// Set up logging fields.
 		logger := hlog.
